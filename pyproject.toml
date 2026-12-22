@@ -1,0 +1,51 @@
+[project]
+name = "cadbuildr-robotics"
+version = "0.1.0"
+description = "Things that move or push, on CADbuildr foundation: linkages, cams, gear trains and stages; hobby, bus and Dynamixel servos and robot parts; ISO pneumatic and hydraulic cylinders, fittings, valves and manifolds"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.5.0",
+    "cadbuildr-stdlib>=0.6.1,<0.7.0",  # robotics.actuator uses standards.BoltCircle (0.6.1)
+    "numpy>=2.2.6,<3.0.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): one id per library;
+# items carry explicit robotics:<Class> / robotics.<sub>:<Class> ids
+# (cadbuildr.robotics._library).
+[project.entry-points."cadbuildr.libraries"]
+robotics = "cadbuildr.robotics"
+"robotics.mechanisms" = "cadbuildr.robotics.mechanisms"
+"robotics.pneumatics" = "cadbuildr.robotics.pneumatics"
+"robotics.hydraulics" = "cadbuildr.robotics.hydraulics"
+
+[project.optional-dependencies]
+# RobotCar(board=...) / mount_board and FPVQuad's flight stack
+electronics = [
+    "cadbuildr-electronics>=0.3.0,<0.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
